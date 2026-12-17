@@ -8,6 +8,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -q TvLauncher.zip
+      - name: Restore signing key
+        env:
+          KS: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS" ]; then echo "$KS" | base64 -d > TvLauncher/app/release.jks; fi
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
